@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Buelvas | Sistema Automático IA Emily</title>
+    <meta name="description" content="Deja que la IA construya tu línea descendente mientras tú te relajas. Emily presenta tu oportunidad, responde preguntas y guía prospectos 24/7.">
+    <style>
+        /* ===========================
+           ESTILOS GENERALES Y RESET
+           =========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===========================
+           ENCABEZADO Y NAVEGACIÓN
+           =========================== */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* ===========================
+           SECCIÓN HERO (PRINCIPAL)
+           =========================== */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(96, 165, 250, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(90deg, #ffffff, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+        }
+
+        .highlight-box {
+            background: rgba(96, 165, 250, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .highlight-box p {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .ai-name {
+            font-weight: 700;
+            color: #22d3ee;
+            font-size: 1.4rem;
+        }
+
+        .launch-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #10b981, #22d3ee);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .cta-arrow {
+            font-size: 1.4rem;
+        }
+
+        /* ===========================
+           CONTADOR DE UPGRADE
+           =========================== */
+        .upgrade-notice {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.2) 100%);
+            border: 2px solid #f59e0b;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upgrade-notice:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .upgrade-title {
+            color: #fbbf24;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .upgrade-subtitle {
+            color: #fde68a;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .upgrade-countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .upgrade-countdown-item {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 1rem;
+            border-radius: 12px;
+            min-width: 80px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .upgrade-countdown-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fbbf24;
+            line-height: 1;
+        }
+
+        .upgrade-countdown-label {
+            color: #fde68a;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .upgrade-warning {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        .upgrade-warning-text {
+            color: #fca5a5;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* ===========================
+           SECCIÓN DE VIDEOS
+           =========================== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: #f8fafc;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .video-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(96, 165, 250, 0.5);
+        }
+
+        .video-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .video-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-title {
+            font-size: 1.4rem;
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .video-duration {
+            color: #22d3ee;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .video-embed {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            background: #0f172a;
+        }
+
+        .video-embed iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-description {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        /* ===========================
+           SECCIÓN DE SERVICIOS
+           =========================== */
+        .services-section {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 5rem 0;
+            margin: 4rem 0;
+            border-radius: 30px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(30, 41, 59, 1);
+            transform: translateX(10px);
+        }
+
+        .feature-card h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            color: #cbd5e1;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* ===========================
+           SECCIÓN BENEFICIOS
+           =========================== */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 5rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            background: rgba(30, 41, 59, 1);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .benefit-card h4 {
+            color: #f8fafc;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* ===========================
+           SECCIÓN CONTADOR DE LANZAMIENTO
+           =========================== */
+        .countdown-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            padding: 4rem 2rem;
+            border-radius: 25px;
+            margin: 4rem 0;
+            text-align: center;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .countdown-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #f8fafc;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .countdown-item {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            min-width: 120px;
+        }
+
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #60a5fa;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            color: #cbd5e1;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .launch-notice {
+            color: #22d3ee;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .pre-launch-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            color: #1e293b;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===========================
+           SECCIÓN DE ACCESO DIRECTO
+           =========================== */
+        .access-section {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+            padding: 5rem 2rem;
+            border-radius: 30px;
+            margin: 5rem 0;
+            text-align: center;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .access-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .direct-access-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: linear-gradient(90deg, #10b981, #22d3ee);
+            color: white;
+            padding: 1.5rem 3.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.4rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            margin: 2rem 0;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .direct-access-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+        }
+
+        .button-icon {
+            font-size: 1.8rem;
+        }
+
+        .access-note {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            font-style: italic;
+        }
+
+        /* ===========================
+           PIE DE PÁGINA
+           =========================== */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h4 {
+            color: #f8fafc;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-column p, .footer-column a {
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            color: #22d3ee;
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(100, 116, 139, 0.3);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* ===========================
+           DISEÑO RESPONSIVE
+           =========================== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                display: none;
+            }
+
+            nav.active ul {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .countdown-item {
+                min-width: 80px;
+                flex: 1;
+            }
+
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+
+            .upgrade-countdown {
+                flex-wrap: wrap;
+            }
+
+            .upgrade-countdown-item {
+                min-width: 70px;
+                flex: 1;
+            }
+
+            .upgrade-countdown-number {
+                font-size: 2rem;
+            }
+
+            .direct-access-button {
+                padding: 1.2rem 2rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===========================
+           ANIMACIONES
+           =========================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===========================
+         ENCABEZADO
+         =========================== -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🤖</span>
+                Juan Buelvas - Emily IA
+            </a>
+            <button class="mobile-menu-btn" id="menuBtn">☰</button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#acceso">Acceso Directo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===========================
+         SECCIÓN PRINCIPAL (HERO)
+         =========================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <h1>🧠 Deja que la IA construya tu línea descendente mientras tú te relajas</h1>
+            <p class="hero-subtitle">Tu asistente de inteligencia artificial disponible 24/7</p>
+            
+            <div class="pre-launch-badge">🚀 PRE-LANZAMIENTO EXCLUSIVO</div>
+            
+            <div class="highlight-box">
+                <p><span class="ai-name">Emily</span> presenta tu oportunidad, responde preguntas y guía a los prospectos las 24 horas del día.</p>
+                <p>Bono exclusivo para quienes se activen en nuestro equipo. Posiciónate antes del lanzamiento oficial en español.</p>
+                <div class="launch-badge">LANZAMIENTO OFICIAL: 2 DE ENERO</div>
+            </div>
+            
+            <a href="#acceso" class="cta-button">
+                🚀 Acceso Anticipado Gratis (7 Días)
+                <span class="cta-arrow">➡️</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===========================
+         CONTADOR DE UPGRADE (6 DÍAS)
+         =========================== -->
+    <div class="container">
+        <div class="upgrade-notice">
+            <div class="upgrade-title">⚠️ RECUERDA HACER TU UPGRADE</div>
+            <div class="upgrade-subtitle">
+                Tu acceso gratuito de 7 días finaliza en:
+            </div>
+            
+            <div class="upgrade-countdown">
+                <div class="upgrade-countdown-item">
+                    <div class="upgrade-countdown-number" id="upgrade-days">06</div>
+                    <div class="upgrade-countdown-label">Días</div>
+                </div>
+                <div class="upgrade-countdown-item">
+                    <div class="upgrade-countdown-number" id="upgrade-hours">00</div>
+                    <div class="upgrade-countdown-label">Horas</div>
+                </div>
+                <div class="upgrade-countdown-item">
+                    <div class="upgrade-countdown-number" id="upgrade-minutes">00</div>
+                    <div class="upgrade-countdown-label">Minutos</div>
+                </div>
+                <div class="upgrade-countdown-item">
+                    <div class="upgrade-countdown-number" id="upgrade-seconds">00</div>
+                    <div class="upgrade-countdown-label">Segundos</div>
+                </div>
+            </div>
+
+            <div class="upgrade-warning">
+                <div class="upgrade-warning-text">
+                    ⚡ IMPORTANTE: Realiza tu upgrade antes de que finalice el período gratuito para mantener todos los beneficios y continuar el crecimiento automático.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===========================
+         SECCIÓN CONTADOR DE LANZAMIENTO
+         =========================== -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2 class="countdown-title">⏳ Lanzamiento Oficial en</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">DÍAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">HORAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">MINUTOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">SEGUNDOS</div>
+                </div>
+            </div>
+            <div class="launch-notice">
+                ⚡ Acceso anticipado disponible SOLO durante pre-lanzamiento
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         SECCIÓN DE VIDEOS
+         =========================== -->
+    <section class="container" id="videos">
+        <div class="section-title">
+            <h2>🎥 Descubre a Emily en Acción</h2>
+            <p class="section-subtitle">Mira cómo nuestra IA transforma la construcción de redes</p>
+        </div>
+
+        <div class="videos-grid">
+            <!-- Video 1 -->
+            <div class="video-card">
+                <div class="video-header">
+                    <div class="video-icon">▶️</div>
+                    <div>
+                        <h3 class="video-title">Presentación Rápida</h3>
+                        <div class="video-duration">45 segundos</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <iframe src="https://www.youtube.com/embed/IBhOkKNunkc" 
+                            title="Emily IA - Presentación Rápida"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-description">Una mirada rápida a cómo Emily automatiza completamente tu construcción de red.</p>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <div class="video-header">
+                    <div class="video-icon">🎬</div>
+                    <div>
+                        <h3 class="video-title">Presentación Completa</h3>
+                        <div class="video-duration">Video explicativo</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <iframe src="https://www.youtube.com/embed/A8bGvBjWgkw" 
+                            title="Emily IA - Presentación Completa"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-description">Descripción detallada de todas las funcionalidades y beneficios del sistema.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         SECCIÓN DE SERVICIOS
+         =========================== -->
+    <section class="services-section" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>⭐ Lo que Emily hará por ti</h2>
+                <p class="section-subtitle">Automatización completa de tu negocio de networking</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><span class="feature-icon">🤖</span> Asistente IA Personal</h3>
+                    <ul class="feature-list">
+                        <li>Explica el sistema con lenguaje sencillo</li>
+                        <li>Desglosa la matriz 3×8 para fácil entendimiento</li>
+                        <li>Supera objeciones automáticamente</li>
+                        <li>Guía prospectos sin intervención manual</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3><span class="feature-icon">🌐</span> Sistema Automático</h3>
+                    <ul class="feature-list">
+                        <li>Presentaciones automáticas 24/7</li>
+                        <li>Seguimiento inteligente con IA</li>
+                        <li>Publicaciones automáticas por 28 días</li>
+                        <li>Colocación viral de nuevos interesados</li>
+                        <li>Embudo optimizado para conversión</li>
+                        <li>Panel privado de control y estadísticas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3><span class="feature-icon">🚀</span> Soluciones Integrales</h3>
+                    <ul class="feature-list">
+                        <li>No más explicaciones manuales</li>
+                        <li>No más mensajes sin respuesta</li>
+                        <li>Sin estancamientos en el crecimiento</li>
+                        <li>No pierdas tiempo creando contenido</li>
+                        <li>Elimina la frustración de duplicar equipos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         SECCIÓN BENEFICIOS
+         =========================== -->
+    <section class="container" id="beneficios">
+        <div class="section-title">
+            <h2>🎯 Para Quienes Buscan Resultados Reales</h2>
+            <p class="section-subtitle">Ideal para personas que valoran su tiempo y quieren crecimiento automático</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <span class="benefit-icon">👨‍👩‍👧‍👦</span>
+                <h4>Padres Ocupados</h4>
+                <p>Construye ingresos sin descuidar a tu familia</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🏠</span>
+                <h4>Trabajo desde Casa</h4>
+                <p>Automatiza tu negocio desde cualquier lugar</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🎓</span>
+                <h4>Estudiantes</h4>
+                <p>Genera ingresos mientras te enfocas en tus estudios</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">⏰</span>
+                <h4>Sin Tiempo</h4>
+                <p>Para emprendedores con agendas saturadas</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🌴</span>
+                <h4>Personas Retiradas</h4>
+                <p>Ingresos complementarios sin esfuerzo</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🚀</span>
+                <h4>Principiantes</h4>
+                <p>Comienza sin experiencia previa en networking</p>
+            </div>
+        </div>
+
+        <!-- Sección de ventaja competitiva -->
+        <div class="highlight-box" style="margin-top: 3rem;">
+            <p><strong>❤️ IMAGINA ESTO…</strong></p>
+            <p style="font-size: 1.2rem; margin-top: 1rem;">
+                Un sistema que presenta por ti. Que da seguimiento por ti. Que coloca personas debajo de ti.
+                Y que hace crecer tu equipo incluso cuando no estás conectado.
+            </p>
+            <p style="font-size: 1.2rem; margin-top: 1rem; color: #22d3ee; font-weight: 600;">
+                Esa es la ventaja de automatizar tu negocio con IA.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===========================
+         SECCIÓN DE ACCESO DIRECTO
+         =========================== -->
+    <section class="access-section" id="acceso">
+        <div class="container">
+            <div class="section-title">
+                <h2>🚀 ACCESO DIRECTO INMEDIATO</h2>
+                <p class="section-subtitle">Haz clic en el botón para acceder directamente</p>
+            </div>
+
+            <div class="access-container">
+                <p style="margin-bottom: 2rem; font-size: 1.2rem; color: #cbd5e1;">
+                    <strong>🔥 BENEFICIOS QUE OBTIENES:</strong><br>
+                    • Crece aunque seas nuevo • Ahorra tiempo y energía • Resultados más rápidos<br>
+                    • Automatiza el 80% del trabajo • Atrae personas todo el día • Duplica fácilmente a tu equipo
+                </p>
+
+                <div class="pre-launch-badge" style="margin-bottom: 2rem;">⚠️ ÚLTIMOS DÍAS DE ACCESO ANTICIPADO</div>
+
+                <!-- BOTÓN DIRECTO ACTUALIZADO CON ENLACE DE JUAN BUELVAS -->
+                <a href="https://aiviraldownline.com/lc2.php?id=Juanra75" class="direct-access-button" target="_blank">
+                    <span class="button-icon">🚀</span>
+                    ¡DESBLOQUEAR PRUEBA DE 7 DÍAS GRATIS AHORA!
+                </a>
+
+                <p class="access-note">
+                    * Acceso inmediato sin necesidad de llenar formularios
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================
+         PIE DE PÁGINA ACTUALIZADO
+         =========================== -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>🤖 Juan Buelvas - Emily IA</h4>
+                    <p>Tu sistema automático de inteligencia artificial para construcción de redes y generación de ingresos pasivos.</p>
+                    <p><strong>PRE-LANZAMIENTO EXCLUSIVO</strong></p>
+                    <p>Sistema exclusivo de pre-lanzamiento en español.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>📞 Contacto Directo</h4>
+                    <div class="contact-info">
+                        <span class="contact-icon">👤</span>
+                        <span>Juan Buelvas</span>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">📱</span>
+                        <a href="tel:+573023686466">Celular: (+57) 302 368 6466</a>
+                    </div>
+                    <div class="contact-info">
+                        <span class="contact-icon">🕒</span>
+                        <span>Disponible 24/7 para soporte</span>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>⚡ Ventajas Exclusivas</h4>
+                    <p>• Acceso anticipado al sistema</p>
+                    <p>• Posicionamiento privilegiado</p>
+                    <p>• Soporte personalizado durante pre-lanzamiento</p>
+                    <p>• Bonificación por activación temprana</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 Juan Buelvas - Emily IA. Todos los derechos reservados. <strong>PRE-LANZAMIENTO EXCLUSIVO</strong> - La IA "Emily" se lanzará públicamente el 2 de Enero.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===========================
+         JAVASCRIPT
+         =========================== -->
+    <script>
+        // Menú móvil
+        const menuBtn = document.getElementById('menuBtn');
+        const mainNav = document.getElementById('mainNav');
+
+        menuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // Contador de lanzamiento (2 de Enero)
+        function updateCountdown() {
+            const launchDate = new Date('January 2, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = launchDate - now;
+
+            if (timeLeft < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Contador de upgrade (6 días)
+        function updateUpgradeCountdown() {
+            // Configurar para 6 días a partir de ahora
+            const now = new Date();
+            const upgradeDate = new Date(now);
+            upgradeDate.setDate(now.getDate() + 6);
+            upgradeDate.setHours(23, 59, 59, 999); // Fin del día
+
+            const timeLeft = upgradeDate.getTime() - now.getTime();
+
+            if (timeLeft < 0) {
+                // Si ya pasó, reiniciar contador
+                document.getElementById('upgrade-days').textContent = '00';
+                document.getElementById('upgrade-hours').textContent = '00';
+                document.getElementById('upgrade-minutes').textContent = '00';
+                document.getElementById('upgrade-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.getElementById('upgrade-days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('upgrade-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('upgrade-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('upgrade-seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Actualizar contadores cada segundo
+        updateCountdown();
+        updateUpgradeCountdown();
+        setInterval(updateCountdown, 1000);
+        setInterval(updateUpgradeCountdown, 1000);
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    if (window.innerWidth <= 768) {
+                        mainNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // Agregar animación flotante a algunos elementos
+        document.querySelectorAll('.benefit-card, .feature-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.classList.add('floating');
+        });
+    </script>
+</body>
+</html>
